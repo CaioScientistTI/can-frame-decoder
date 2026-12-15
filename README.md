@@ -30,3 +30,14 @@ ctest --test-dir build --output-on-failure
 - Ler um arquivo de log (formato candump) e gerar estatísticas por ID
 - Suporte a CAN FD (payloads maiores) e a arquivos DBC simplificados
 - Interface SocketCAN no Linux para capturar frames reais
+
+## Resultado verificável
+Frames de exemplo decodificados: `0C8#1F402A5A80` → 2000 rpm,
+42 km/h, 50 °C; `7E8#03010000` → DTC **P0301** (falha de ignição
+no cilindro 1). Suíte registrada no CTest: **100% passando**.
+
+## O que aprendi
+- Validar DLC e faixa de ID antes de decodificar evita ler lixo como
+  se fosse sinal — em diagnóstico, dado inválido precisa ser recusado,
+  não interpretado.
+- `std::optional` expressa "frame inválido" sem exceção nem valor mágico.
